@@ -1,283 +1,126 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<!--
-======================
-Editted by: Members of Group 3 (ICT-323 Project 2024)
-======================
--->
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">    
-    <title>Contact | Computer Engineering Department</title>
 
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="{% static 'assets/img/favicon.ico' %}" type="image/x-icon">
+{% block title %}Contact | Department of Computer Engineering{% endblock %}
 
-    <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/39927ee039.js" crossorigin="anonymous"></script>
-    <link href="{% static 'assets/css/font-awesome.css' %}" rel="stylesheet">
-
-    <!-- Bootstrap -->
-    <link href="{% static 'assets/css/bootstrap.css' %}" rel="stylesheet">
-
-    <!-- Slick slider -->
-    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/slick.css' %}"> 
-
-    <!-- Fancybox slider -->
-    <link rel="stylesheet" href="{% static 'assets/css/jquery.fancybox.css' %}" type="text/css" media="screen" /> 
-
-    <!-- Theme color -->
-    <link id="switcher" href="{% static 'assets/css/theme-color/green-theme.css' %}" rel="stylesheet">    
-
-    <!-- Main style sheet -->
-    <link href="{% static 'assets/css/style.css' %}" rel="stylesheet">    
-
-    <!-- Google Fonts -->
-    <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Roboto:400,400italic,300,300italic,500,700' rel='stylesheet' type='text/css'>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
-
-  </head>
-  <body>
-  <!--START SCROLL TOP BUTTON -->
-    <a class="scrollToTop" href="#">
-      <i class="fa fa-angle-up"></i>      
-    </a>
-  <!-- END SCROLL TOP BUTTON -->
-  <!-- START MENU -->
-  <section id="mu-menu">
-    <nav class="navbar navbar-default" role="navigation">  
-      <div class="container">
-        <div class="navbar-header">
-          <!-- FOR MOBILE VIEW COLLAPSED BUTTON -->
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <!-- LOGO -->              
-          <a class="navbar-brand" href="index.html"><img src="{% static 'assets/img/CEN_Web_Logo.png' %}" alt="logo"></a>
+{% block content %}
+  <!-- PAGE BREADCRUMB -->
+  <section id="mu-page-breadcrumb">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="mu-page-breadcrumb-area">
+            <h2>Contact Us</h2>
+            <ol class="breadcrumb">
+              <li><a href="{% url 'index' %}">Home</a></li>
+              <li class="active">Contact</li>
+            </ol>
+          </div>
         </div>
-        <div id="navbar" class="navbar-collapse collapse">
-          <ul id="top-menu" class="nav navbar-nav navbar-right main-nav">
-            <!-- HOME -->
-            <li><a href="index.html">Home</a></li>  
-            <!-- ABOUT US -->
-            <li class="dropdown">
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown">About Us <span class="fa fa-angle-down"></span></a>
-              <ul class="dropdown-menu" role="menu">
-                <li><a href="abt_us_overview.html">Overview of The Department</a></li>                
-                <li><a href="abt_us_philosophy.html">Philosophy & History of The Department</a></li> 
-                <li><a href="abt_us_admission.html">Admission and Graduation Requirements</a></li>   
-                <li><a href="{% static 'downloads/course-content.pdf' %}" download>Course Structure, Outline and Contents</a></li>            
-              </ul>
-            </li>            
-            <!-- CONTACT -->    
-            <li class="active"><a href="contact.html">Contact</a></li>             
-            <li><a href="#" id="mu-search-icon"><i class="fa fa-search"></i></a></li>
-          </ul>                   
-        </div><!--/.nav-collapse -->        
-      </div>     
-    </nav>
+      </div>
+    </div>
   </section>
-  <!-- END MENU -->
-  <!-- START SEARCH BOX -->
-  <div id="mu-search">
-    <div class="mu-search-area">      
-      <button class="mu-search-close"><span class="fa fa-close"></span></button>
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">            
-            <form class="mu-search-form">
-             <input type="search" placeholder="Type Your Keyword(s) & Hit Enter">
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- END SEARCH BOX -->
- <!-- PAGE BREADCRUMB -->
- <section id="mu-page-breadcrumb">
-   <div class="container">
-     <div class="row">
-       <div class="col-md-12">
-         <div class="mu-page-breadcrumb-area">
-           <h2>Contact</h2>
-           <ol class="breadcrumb">
-            <li><a href="#">Home</a></li>            
-            <li class="active">Contact</li>
-          </ol>
-         </div>
-       </div>
-     </div>
-   </div>
- </section>
- <!-- END BREADCRUMB -->
+  <!-- END BREADCRUMB -->
 
-  
- <!-- START CONTACT  -->
- <section id="mu-contact">
-   <div class="container">
-     <div class="row">
-       <div class="col-md-12">
-         <div class="mu-contact-area">
-          <!-- START TITLE -->
-          <div class="mu-title">
-            <h2>
+  <!-- START CONTACT -->
+  <section id="mu-contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="mu-contact-area">
+            <!-- START TITLE -->
+            <div class="mu-title">
+              <h2>Get in Touch</h2>
+              <p>Have questions or need assistance with admissions, programmes, or student enquiries? Fill out the form below and our department team will get back to you.</p>
+            </div>
+            <!-- END TITLE -->
+
             {% if author %}
-              Thank you {{ author }} for messaging us.
-            {% else %}
-              Get in Touch
+              <div class="alert alert-success mu-contact-alert" role="alert">
+                <i class="fa fa-check-circle"></i>
+                <strong>Thank you, {{ author }}!</strong> Your message has been received and we will respond to <strong>{{ email }}</strong> shortly.
+              </div>
             {% endif %}
-          </h2>           
-            <p>Have questions or need help? We are here to assist! Fill out the form below, and we will contact you shortly. Let us make your university experience extraordinary!</p>
-          </div>
-          <!-- END TITLE -->
 
-          <!-- START CONTACT CONTENT -->
-          <div class="mu-contact-content">           
-            <div class="row">
-              <div class="col-md-6">
-                <div class="mu-contact-left">
-                  <form class="contactform" action="{% url 'contact' %}" method="post"> 
-                    {% csrf_token %}                 
-                    <p class="comment-form-author">
-                      <label for="author">Name <span class="required">*</span></label>
-                      <input type="text" required="required" size="30" value="" name="author">
-                    </p>
-                    <p class="comment-form-email">
-                      <label for="email">Email <span class="required">*</span></label>
-                      <input type="email" required="required" aria-required="true" value="" name="email">
-                    </p>
-                    <p class="comment-form-url">
-                      <label for="subject">Subject</label>
-                      <input type="text" name="subject">  
-                    </p>
-                    <p class="comment-form-comment">
-                      <label for="comment">Message</label>
-                      <textarea required="required" aria-required="true" rows="8" cols="45" name="comment"></textarea>
-                    </p>                
-                    <p class="form-submit">
-                      <input type="submit" value="Send Message" class="mu-post-btn" name="submit">
-                    </p>        
-                  </form>
-                </div>
+            {% if error %}
+              <div class="alert alert-danger mu-contact-alert" role="alert">
+                <i class="fa fa-exclamation-circle"></i>
+                {{ error }}
               </div>
-              <div class="col-md-6">
-                <div class="mu-contact-right">
-                  <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15850.740385100518!2d3.171101!3d6.6858742!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b9ed1d9a107f3%3A0x3d6834c7aade2faf!2sBells%20University%20of%20Technology!5e0!3m2!1sen!2sng!4v1731748779688!5m2!1sen!2sng" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- END CONTACT CONTENT -->
-         </div>
-       </div>
-     </div>
-   </div>
- </section>
- <!-- END CONTACT  -->
- 
+            {% endif %}
 
-  <!-- START FOOTER -->
-  <footer id="mu-footer">
-    <!-- START FOOTER TOP -->
-    <div class="mu-footer-top">
-      <div class="container">
-        <div class="mu-footer-top-area">
-          <div class="row">
-            <div class="col-lg-3 col-md-3 col-sm-3">
-              <div class="mu-footer-widget">
-                <h4>Quick Links</h4>
-                <ul>
-                  <li><a href="https://portal.bellsuniversity.edu.ng/payments/">Bellstech Payment Portal</a></li>
-                  <li><a href="https://portal.bellsuniversity.edu.ng/">Undergraduate Registration Portal</a></li>
-                  <li><a href="https://portal.bellsuniversity.edu.ng/postgraduate/">Postgraduate Registration Portal</a></li>
-                  <li><a href="https://www.bellsuniversity.edu.ng/academic-calendar/">Academic Calendar</a></li>
-                  <li><a href="https://www.bellsuniversity.edu.ng/admissions/schools-fees/">Fees Structure</a></li>
-                </ul>
-              </div>
-            </div>
-            
-            <div class="col-lg-3 col-md-3 col-sm-3">
-              <div class="mu-footer-widget">
-                <!--
-                <h4>Student Help</h4>
-                <ul>
-                  <li><a href="">Get Started</a></li>
-                  <li><a href="#">My Questions</a></li>
-                  <li><a href="">Download Files</a></li>
-                  <li><a href="">Latest Course</a></li>
-                  <li><a href="">Academic News</a></li>                  
-                </ul>
-                -->
-              </div>
-            </div>
-          
-            <div class="col-lg-3 col-md-3 col-sm-3">
-              <div class="mu-footer-widget">
-                <h4>News letter</h4>
-                <p>Get latest update, news & academic offers</p>
-                <form class="mu-subscribe-form">
-                  <input type="email" placeholder="Type your Email">
-                  <button class="mu-subscribe-btn" type="submit">Subscribe!</button>
-                </form>               
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-3 col-sm-3">
-              <div class="mu-footer-widget">
-                <h4>GET IN TOUCH</h4>
-                <address>
+            <!-- Contact Info Cards -->
+            <div class="mu-contact-info-grid">
+              <div class="mu-contact-info-card">
+                <span class="mu-contact-info-icon"><i class="fa fa-map-marker"></i></span>
+                <div>
+                  <h4>Campus Address</h4>
                   <p>The Registrar, Bells University of Technology, Ota, Ogun State</p>
-                  <p>08139327665</p>
-                  <p>info@bellsuniversity.edu.ng</p>
-                  <p>Mon — Fri: 8:00 AM — 5:00 PM (GMT+1)</p>
-                </address>
+                </div>
+              </div>
+              <div class="mu-contact-info-card">
+                <span class="mu-contact-info-icon"><i class="fa fa-phone"></i></span>
+                <div>
+                  <h4>Phone</h4>
+                  <p><a href="tel:+2348139327665">08139327665</a></p>
+                </div>
+              </div>
+              <div class="mu-contact-info-card">
+                <span class="mu-contact-info-icon"><i class="fa fa-envelope"></i></span>
+                <div>
+                  <h4>Email &amp; Hours</h4>
+                  <p><a href="mailto:info@bellsuniversity.edu.ng">info@bellsuniversity.edu.ng</a> &middot; Mon&ndash;Fri, 8 AM&ndash;5 PM</p>
+                </div>
               </div>
             </div>
+
+            <!-- START CONTACT CONTENT -->
+            <div class="mu-contact-content">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mu-contact-left">
+                    <form class="contactform" action="{% url 'contact' %}" method="post">
+                      {% csrf_token %}
+                      <p class="comment-form-author">
+                        <label for="id_author">Name <span class="required">*</span></label>
+                        <input id="id_author" type="text" required="required" value="{{ form_data.author|default:'' }}" name="author" placeholder="Your full name">
+                      </p>
+                      <p class="comment-form-email">
+                        <label for="id_email">Email <span class="required">*</span></label>
+                        <input id="id_email" type="email" required="required" aria-required="true" value="{{ form_data.email|default:'' }}" name="email" placeholder="you@example.com">
+                      </p>
+                      <p class="comment-form-url">
+                        <label for="id_subject">Subject</label>
+                        <input id="id_subject" type="text" name="subject" value="{{ form_data.subject|default:'' }}" placeholder="How can we help?">
+                      </p>
+                      <p class="comment-form-comment">
+                        <label for="id_comment">Message <span class="required">*</span></label>
+                        <textarea id="id_comment" required="required" aria-required="true" rows="6" name="comment" placeholder="Write your message here...">{{ form_data.comment|default:'' }}</textarea>
+                      </p>
+                      <p class="form-submit">
+                        <input type="submit" value="Send Message" class="mu-post-btn" name="submit">
+                      </p>
+                    </form>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mu-contact-right">
+                    <iframe
+                      title="Bells University of Technology Map"
+                      src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15850.740385100518!2d3.171101!3d6.6858742!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b9ed1d9a107f3%3A0x3d6834c7aade2faf!2sBells%20University%20of%20Technology!5e0!3m2!1sen!2sng!4v1731748779688!5m2!1sen!2sng"
+                      style="border:0;"
+                      allowfullscreen=""
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- END CONTACT CONTENT -->
           </div>
         </div>
       </div>
     </div>
-    <!-- END FOOTER TOP -->
-    <!-- START FOOTER BOTTOM -->
-    <div class="mu-footer-bottom">
-      <div class="container">
-        <div class="mu-footer-bottom-area">
-          <p>&copy; All Right Reserved. Group 3 ICT-323 GROUP PROJECT 2024</a></p>
-        </div>
-      </div>
-    </div>
-    <!-- END FOOTER BOTTOM-->
-  </footer>
-  <!-- END FOOTER -->
-
-  <!-- jQuery library -->
-  <script src="{% static 'assets/js/jquery.min.js' %}"></script>  
-
-  
-  <script src="{% static 'assets/js/bootstrap.js' %}"></script>  
-
-  <!-- Slick slider -->
-  <script type="text/javascript" src="{% static 'assets/js/slick.js' %}"></script>
-
-  <!-- Counter -->
-  <script type="text/javascript" src="{% static 'assets/js/waypoints.js' %}"></script>
-  <script type="text/javascript" src="{% static 'assets/js/jquery.counterup.js' %}"></script>  
-
-  <!-- Mixit slider -->
-  <script type="text/javascript" src="{% static 'assets/js/jquery.mixitup.js' %}"></script>
-
-  <!-- Add fancyBox -->        
-  <script type="text/javascript" src="{% static 'assets/js/jquery.fancybox.pack.js' %}"></script>
-
-  <!-- Custom js -->
-  <script src="{% static 'assets/js/custom.js' %}"></script> 
-
-  </body>
-</html>
+  </section>
+  <!-- END CONTACT -->
+{% endblock %}

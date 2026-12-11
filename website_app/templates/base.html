@@ -1,0 +1,238 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Department of Computer Engineering | Bells University of Technology{% endblock %}</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{% static 'assets/img/favicon.ico' %}" type="image/x-icon">
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/39927ee039.js" crossorigin="anonymous"></script>
+    <link href="{% static 'assets/css/font-awesome.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'assets/css/bootstrap.css' %}" rel="stylesheet">
+
+    <!-- Slick slider -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/slick.css' %}">
+
+    <!-- Fancybox slider -->
+    <link rel="stylesheet" href="{% static 'assets/css/jquery.fancybox.css' %}" type="text/css" media="screen" />
+
+    <!-- Theme color -->
+    <link id="switcher" href="{% static 'assets/css/theme-color/green-theme.css' %}" rel="stylesheet">
+
+    <!-- Main style sheet -->
+    <link href="{% static 'assets/css/style.css' %}" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+
+    <!-- START SCROLL TOP BUTTON -->
+    <a class="scrollToTop" href="#" aria-label="Scroll to top">
+      <i class="fa fa-angle-up"></i>
+    </a>
+    <!-- END SCROLL TOP BUTTON -->
+
+    <!-- START MENU -->
+    <section id="mu-menu">
+      <nav class="navbar navbar-default" role="navigation">
+        <div class="container">
+          <div class="navbar-header">
+            <!-- FOR MOBILE VIEW COLLAPSED BUTTON -->
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+              <span class="sr-only">Toggle navigation</span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </button>
+            <!-- LOGO -->
+            <a class="navbar-brand" href="{% url 'index' %}">
+              <img src="{% static 'assets/img/CEN_Web_Logo.png' %}" alt="Department of Computer Engineering Logo">
+            </a>
+          </div>
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul id="top-menu" class="nav navbar-nav navbar-right main-nav">
+              <!-- HOME -->
+              <li class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+                <a href="{% url 'index' %}">Home</a>
+              </li>
+              <!-- ABOUT US -->
+              <li class="dropdown {% if request.resolver_match.url_name in 'overview philosophy admission' %}active{% endif %}">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                  About Us <span class="fa fa-angle-down"></span>
+                </a>
+                <ul class="dropdown-menu" role="menu">
+                  <li class="{% if request.resolver_match.url_name == 'overview' %}active{% endif %}">
+                    <a href="{% url 'overview' %}">Overview of The Department</a>
+                  </li>
+                  <li class="{% if request.resolver_match.url_name == 'philosophy' %}active{% endif %}">
+                    <a href="{% url 'philosophy' %}">Philosophy &amp; History of The Department</a>
+                  </li>
+                  <li class="{% if request.resolver_match.url_name == 'admission' %}active{% endif %}">
+                    <a href="{% url 'admission' %}">Admission and Graduation Requirements</a>
+                  </li>
+                  <li>
+                    <a href="{% static 'downloads/course-content.pdf' %}" download>Course Structure, Outline and Contents</a>
+                  </li>
+                </ul>
+              </li>
+              <!-- CONTACT -->
+              <li class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+                <a href="{% url 'contact' %}">Contact</a>
+              </li>
+              <!-- SEARCH -->
+              <li>
+                <a href="#" id="mu-search-icon" aria-label="Open site search"><i class="fa fa-search"></i><span class="visible-xs-inline"> Search</span></a>
+              </li>
+            </ul>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </section>
+    <!-- END MENU -->
+
+    <!-- START SEARCH BOX -->
+    <div id="mu-search" role="dialog" aria-modal="true" aria-label="Site search">
+      <div class="mu-search-area">
+        <button class="mu-search-close" type="button" aria-label="Close search"><span class="fa fa-close"></span></button>
+        <div class="container">
+          <div class="row">
+            <div class="col-md-12">
+              <form class="mu-search-form" id="mu-site-search-form">
+                <input type="search" id="mu-search-input" placeholder="Search pages, specialisations, admissions..." autocomplete="off">
+              </form>
+              <div id="mu-search-results" class="mu-search-results" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END SEARCH BOX -->
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- START FOOTER -->
+    <footer id="mu-footer">
+      <!-- START FOOTER TOP -->
+      <div class="mu-footer-top">
+        <div class="container">
+          <div class="mu-footer-top-area">
+            <div class="row">
+              <div class="col-lg-3 col-md-3 col-sm-6">
+                <div class="mu-footer-widget">
+                  <h4>Department</h4>
+                  <ul>
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'overview' %}">Department Overview</a></li>
+                    <li><a href="{% url 'philosophy' %}">Philosophy &amp; History</a></li>
+                    <li><a href="{% url 'admission' %}">Admission &amp; Graduation</a></li>
+                    <li><a href="{% static 'downloads/course-content.pdf' %}" download>Course Outline (PDF)</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-3 col-sm-6">
+                <div class="mu-footer-widget">
+                  <h4>Quick Links</h4>
+                  <ul>
+                    <li><a href="https://portal.bellsuniversity.edu.ng/payments/" target="_blank" rel="noopener noreferrer">Bellstech Payment Portal</a></li>
+                    <li><a href="https://portal.bellsuniversity.edu.ng/" target="_blank" rel="noopener noreferrer">Undergraduate Registration Portal</a></li>
+                    <li><a href="https://portal.bellsuniversity.edu.ng/postgraduate/" target="_blank" rel="noopener noreferrer">Postgraduate Registration Portal</a></li>
+                    <li><a href="https://www.bellsuniversity.edu.ng/academic-calendar/" target="_blank" rel="noopener noreferrer">Academic Calendar</a></li>
+                    <li><a href="https://www.bellsuniversity.edu.ng/admissions/schools-fees/" target="_blank" rel="noopener noreferrer">Fees Structure</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-3 col-sm-6">
+                <div class="mu-footer-widget">
+                  <h4>Newsletter</h4>
+                  <p>Get latest updates, news &amp; academic announcements from the department.</p>
+                  <form class="mu-subscribe-form" id="mu-newsletter-form">
+                    <input type="email" placeholder="Type your Email" required aria-label="Email address">
+                    <button class="mu-subscribe-btn" type="submit">Subscribe</button>
+                    <p class="mu-subscribe-feedback" aria-live="polite"></p>
+                  </form>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-3 col-sm-6">
+                <div class="mu-footer-widget">
+                  <h4>Get In Touch</h4>
+                  <address>
+                    <p><i class="fa fa-map-marker"></i> Bells University of Technology, Ota, Ogun State</p>
+                    <p><i class="fa fa-phone"></i> <a href="tel:+2348139327665">08139327665</a></p>
+                    <p><i class="fa fa-envelope"></i> <a href="mailto:info@bellsuniversity.edu.ng">info@bellsuniversity.edu.ng</a></p>
+                    <p><i class="fa fa-clock-o"></i> Mon — Fri: 8:00 AM — 5:00 PM (GMT+1)</p>
+                  </address>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- END FOOTER TOP -->
+      <!-- START FOOTER BOTTOM -->
+      <div class="mu-footer-bottom">
+        <div class="container">
+          <div class="mu-footer-bottom-area">
+            <p>&copy; All Rights Reserved. Department of Computer Engineering &mdash; Group 3 ICT-323 Project 2024</p>
+          </div>
+        </div>
+      </div>
+      <!-- END FOOTER BOTTOM -->
+    </footer>
+    <!-- END FOOTER -->
+
+    <!-- Search Index Data -->
+    <script>
+      window.CEN_SEARCH_ITEMS = [
+        { title: "Home", desc: "Department homepage, highlights, specialisations & news", url: "{% url 'index' %}" },
+        { title: "Areas of Specialisation", desc: "AI, Computer Architecture, Design, Robotics, Software Engineering & IT", url: "{% url 'index' %}#mu-features" },
+        { title: "Student Projects Showreel", desc: "Smart Bin, AI Tutor Mate, Circuit Crafter, Neuro Assist, Smart Grid, Cyber Sentinel", url: "{% url 'index' %}#mu-latest-courses" },
+        { title: "Department Officials", desc: "Faculty leadership, Dean, Head of Department, Examination Officer & staff", url: "{% url 'index' %}#mu-our-teacher" },
+        { title: "Overview of The Department", desc: "Programme goals, learning, literacy & life skills domains", url: "{% url 'overview' %}" },
+        { title: "Philosophy & History", desc: "Origins since 2009, B.Eng. Computer Engineering curriculum & accreditation", url: "{% url 'philosophy' %}" },
+        { title: "Admission & Graduation Requirements", desc: "UTME 5-year & Direct Entry 4-year entry criteria, 150+ credit units", url: "{% url 'admission' %}" },
+        { title: "Course Structure & Outline (PDF)", desc: "Download full curriculum, course codes and unit breakdown", url: "{% static 'downloads/course-content.pdf' %}" },
+        { title: "Contact Us", desc: "Send a message to the department & view campus map", url: "{% url 'contact' %}" }
+      ];
+    </script>
+
+    <!-- jQuery library -->
+    <script src="{% static 'assets/js/jquery.min.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap.js' %}"></script>
+
+    <!-- Slick slider -->
+    <script type="text/javascript" src="{% static 'assets/js/slick.js' %}"></script>
+
+    <!-- Counter -->
+    <script type="text/javascript" src="{% static 'assets/js/waypoints.js' %}"></script>
+    <script type="text/javascript" src="{% static 'assets/js/jquery.counterup.js' %}"></script>
+
+    <!-- Mixit slider -->
+    <script type="text/javascript" src="{% static 'assets/js/jquery.mixitup.js' %}"></script>
+
+    <!-- Add fancyBox -->
+    <script type="text/javascript" src="{% static 'assets/js/jquery.fancybox.pack.js' %}"></script>
+
+    <!-- Custom js -->
+    <script src="{% static 'assets/js/custom.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

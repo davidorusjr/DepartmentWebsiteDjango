@@ -19,21 +19,35 @@ def admission(request):
 
 def contact(request):
     if request.method == "POST":
-        author = request.POST['author']
-        email = request.POST['email']
-        subject = request.POST['subject']
-        comment = request.POST['comment']
+        author = request.POST.get('author', '').strip()
+        email = request.POST.get('email', '').strip()
+        subject = request.POST.get('subject', '').strip() or 'Department Website Inquiry'
+        comment = request.POST.get('comment', '').strip()
 
-        # SEND EMAIL FUNCTIONALITY
+        if not author or not email or not comment:
+            return render(request, 'contact.html', {
+                'error': 'Please fill in your name, email address, and message.',
+                'form_data': {
+                    'author': author,
+                    'email': email,
+                    'subject': subject if subject != 'Department Website Inquiry' else '',
+                    'comment': comment,
+                },
+            })
+
         send_mail(
-            subject,  
-            comment,
-            email, 
-            ['weirdolado@gmail.com'],  
-            fail_silently=True
+            f"[CEN Website] {subject}",
+            f"From: {author} <{email}>\n\n{comment}",
+            email,
+            ['weirdolado@gmail.com'],
+            fail_silently=True,
         )
 
-        return render(request, 'contact.html', {'author': author, 'email': email, 'subject': subject, 'comment': comment})
+        return render(request, 'contact.html', {
+            'author': author,
+            'email': email,
+            'subject': subject,
+            'comment': comment,
+        })
 
-    else:
-        return render(request, 'contact.html', {})
+    return render(request, 'contact.html', {})

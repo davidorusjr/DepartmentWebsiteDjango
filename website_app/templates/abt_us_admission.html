@@ -1,259 +1,84 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<!--
-======================
-Editted by: Members of Group 3 (ICT-323 Project 2024)
-======================
--->
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">    
-    <title>About Us | Computer Engineering Department</title>
 
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="{% static 'assets/img/favicon.ico' %}" type="image/x-icon">
+{% block title %}Admission &amp; Graduation | Department of Computer Engineering{% endblock %}
 
-    <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/39927ee039.js" crossorigin="anonymous"></script>    
-    <link href="{% static 'assets/css/font-awesome.css' %}" rel="stylesheet">
-
-    <!-- Bootstrap -->
-    <link href="{% static 'assets/css/bootstrap.css' %}" rel="stylesheet">   
-
-    <!-- Slick slider -->
-    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/assets/css/slick.css' %}">         
-
-    <!-- Fancybox slider -->
-    <link rel="stylesheet" href="{% static 'assets/css/jquery.fancybox.css' %}" type="text/css" media="screen" /> 
-
-    <!-- Theme color -->
-    <link id="switcher" href="{% static 'assets/css/theme-color/green-theme.css' %}" rel="stylesheet">  
-
-    <!-- Main style sheet -->
-    <link href="{% static 'assets/css/style.css' %}" rel="stylesheet">    
-
-    <!-- Google Fonts -->
-    <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Roboto:400,400italic,300,300italic,500,700' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Roboto:400,400italic,300,300italic,500,700' rel='stylesheet' type='text/css'>
-  </head>
-  <body>
-  <!--START SCROLL TOP BUTTON -->
-    <a class="scrollToTop" href="#">
-      <i class="fa fa-angle-up"></i>      
-    </a>
-  <!-- END SCROLL TOP BUTTON -->
-  <!-- START MENU -->
-  <section id="mu-menu">
-    <nav class="navbar navbar-default" role="navigation">  
-      <div class="container">
-        <div class="navbar-header">
-          <!-- FOR MOBILE VIEW COLLAPSED BUTTON -->
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <!-- LOGO -->              
-          <a class="navbar-brand" href="index.html"><img src="{% static 'assets/img/CEN_Web_Logo.png' %}" alt="logo"></a>
-        </div>
-        <div id="navbar" class="navbar-collapse collapse">
-          <ul id="top-menu" class="nav navbar-nav navbar-right main-nav">
-            <!-- HOME -->
-            <li><a href="index.html">Home</a></li> 
-            <!-- ABOUT US -->
-            <li class="dropdown active">
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown">About Us <span class="fa fa-angle-down"></span></a>
-              <ul class="dropdown-menu" role="menu">
-                <li><a href="abt_us_overview.html">Overview of The Department</a></li>                
-                <li><a href="abt_us_philosophy.html">Philosophy & History of The Department</a></li> 
-                <li><a href="abt_us_admission.html">Admission and Graduation Requirements</a></li>   
-                <li><a href="{% static 'downloads/course-content.pdf' %}" download>Course Structure, Outline and Contents</a></li>            
-              </ul>
-            </li>        
-            <!-- CONTACT -->      
-            <li><a href="contact.html">Contact</a></li>
-                           
-            <li><a href="#" id="mu-search-icon"><i class="fa fa-search"></i></a></li>
-          </ul>                     
-        </div><!--/.nav-collapse -->        
-      </div>     
-    </nav>
-  </section>
-  <!-- END MENU -->
-  <!-- START SEARCH BOX -->
-  <div id="mu-search">
-    <div class="mu-search-area">      
-      <button class="mu-search-close"><span class="fa fa-close"></span></button>
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">            
-            <form class="mu-search-form">
-              <input type="search" placeholder="Type Your Keyword(s) & Hit Enter">
-            </form>
+{% block content %}
+  <!-- PAGE BREADCRUMB -->
+  <section id="mu-page-breadcrumb">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="mu-page-breadcrumb-area">
+            <h2>DEPARTMENT OF COMPUTER ENGINEERING</h2>
+            <ol class="breadcrumb">
+              <li><a href="{% url 'index' %}">Home</a></li>
+              <li class="active">Admission and Graduation Requirements</li>
+            </ol>
           </div>
         </div>
       </div>
     </div>
-  </div>
-  <!-- END SEARCH BOX -->
- <!-- PAGE BREADCRUMB -->
- <section id="mu-page-breadcrumb">
-   <div class="container">
-     <div class="row">
-       <div class="col-md-12">
-         <div class="mu-page-breadcrumb-area">
-           <h2>DEPARTMENT OF COMPUTER ENGINEERING</h2>
-           <ol class="breadcrumb">
-            <li><a href="#">Home</a></li>            
-            <li class="active">Admission and Graduation Requirements</li>
-          </ol>
-         </div>
-       </div>
-     </div>
-   </div>
- </section>
- <!-- END BREADCRUMB -->
-<!-- START ADMISSIONS SECTION -->
-<section id="mu-admissions">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12">
-        <div class="mu-admissions-area">
-          <h2>Admission and Graduation Requirements</h2>         
+  </section>
+  <!-- END BREADCRUMB -->
+
+  <!-- START ADMISSIONS SECTION -->
+  <section id="mu-admissions" class="mu-inner-page-section">
+    <div class="container">
+      <div class="mu-inner-card">
+        <div class="mu-inner-header">
+          <span class="mu-section-kicker">Academic Regulations</span>
+          <h2>Admission and Graduation Requirements</h2>
+        </div>
+
+        <div class="mu-inner-subsection">
           <h3>Admission Requirements</h3>
           <p>
-            Candidates are admitted into the degree programme in either of the following two ways:
-          </p>
-          <ul>
-            <li><strong>Unified Tertiary Matriculation Examination (UTME) Mode</strong> (5 Year Degree Programme)</li>
-            <li><strong>Direct Entry (DE) Mode</strong> (4 Year Degree Programme)</li>
-          </ul>         
-          <h4>Unified Tertiary Matriculation Examination (UTME) Mode</h4>
-          <p>
-            For the five-year degree programme, in addition to acceptable passes in the Unified Tertiary Matriculation Examination (UTME), the minimum admission requirement is credit level passes in Senior School Certificate (SSC) in at least five subjects, which must include English Language, Mathematics, Physics, Chemistry and other acceptable science subjects at not more than two sittings.
-          </p>         
-          <h4>Direct Entry (DE) Mode</h4>
-          <p>
-            For four-year Direct Entry, in addition to five (5) Senior School Certificate (SSC) credit passes which must include English Language, Mathematics, Physics and Chemistry, candidates with at least two passes in relevant subjects (Mathematics, Physics and Chemistry) at the GCE Advanced Level or IJMB or JUPEB may be considered for admission. Candidates who have good National Diploma (ND) result in relevant Engineering Technology programmes may also be considered for admission into 200 Level. Holders of upper credit pass and above at Higher National Diploma (HND) level, are eligible for consideration for admission into 300 Level.
+            Candidates are admitted into the B.Eng. Computer Engineering degree programme through either of the following two entry modes:
           </p>
 
-          <h3>Graduation Requirements</h3>
-          <p>
-            The degree title to be awarded shall be a Bachelor of Engineering (B.Eng) in Computer Engineering, as may be approved by the University's Senate.
-          </p>
-          <ul>
-            <li>Candidates must have registered and passed all the compulsory courses specified for the programme.</li>
-            <li>Candidates admitted through the UTME mode shall have registered for, at least, 150 units of courses during the 5-year (cumulative residency) degree programme.</li>
-          </ul>
-          <p>
-            Credits are weights attached to a course. One credit is equivalent to one hour per week per semester of 15 weeks of lectures/tutorials or three hours of laboratory/studio/workshop work per week per semester of 15 weeks.
-          </p>
-          <p>
-            The determination of the class of degree shall be based on the Cumulative Grade Point Average (CGPA) earned at the end of the programme. The CGPA shall be used in the determination of the class of degree.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- END ADMISSIONS SECTION -->
+          <div class="mu-two-col-cards">
+            <div class="mu-info-panel">
+              <span class="mu-panel-badge">5-Year Programme</span>
+              <h4>Unified Tertiary Matriculation Examination (UTME) Mode</h4>
+              <p>
+                In addition to acceptable passes in the Unified Tertiary Matriculation Examination (UTME), the minimum admission requirement is credit level passes in the Senior School Certificate (SSC) in at least five subjects, which must include English Language, Mathematics, Physics, Chemistry and other acceptable science subjects at not more than two sittings.
+              </p>
+            </div>
 
-
-  <!-- START FOOTER -->
-  <footer id="mu-footer">
-    <!-- START FOOTER TOP -->
-    <div class="mu-footer-top">
-      <div class="container">
-        <div class="mu-footer-top-area">
-          <div class="row">
-            <div class="col-lg-3 col-md-3 col-sm-3">
-              <div class="mu-footer-widget">
-                <h4>Quick Links</h4>
-                <ul>
-                  <li><a href="https://portal.bellsuniversity.edu.ng/payments/">Bellstech Payment Portal</a></li>
-                  <li><a href="https://portal.bellsuniversity.edu.ng/">Undergraduate Registration Portal</a></li>
-                  <li><a href="https://portal.bellsuniversity.edu.ng/postgraduate/">Postgraduate Registration Portal</a></li>
-                  <li><a href="https://www.bellsuniversity.edu.ng/academic-calendar/">Academic Calendar</a></li>
-                  <li><a href="https://www.bellsuniversity.edu.ng/admissions/schools-fees/">Fees Structure</a></li>
-                </ul>
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-3 col-sm-3">
-              <div class="mu-footer-widget">
-              <!--
-                <h4>Student Help</h4>
-                <ul>
-                  <li><a href="">Get Started</a></li>
-                  <li><a href="#">My Questions</a></li>
-                  <li><a href="">Download Files</a></li>
-                  <li><a href="">Latest Course</a></li>
-                  <li><a href="">Academic News</a></li>                  
-                </ul>
-              -->
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-3 col-sm-3">
-              <div class="mu-footer-widget">
-                <h4>News letter</h4>
-                <p>Get latest update, news & academic offers</p>
-                <form class="mu-subscribe-form">
-                  <input type="email" placeholder="Type your Email">
-                  <button class="mu-subscribe-btn" type="submit">Subscribe!</button>
-                </form>               
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-3 col-sm-3">
-              <div class="mu-footer-widget">
-                <h4>GET IN TOUCH</h4>
-                <address>
-                  <p>The Registrar, Bells University of Technology, Ota, Ogun State</p>
-                  <p>08139327665</p>
-                  <p>info@bellsuniversity.edu.ng</p>
-                  <p>Mon — Fri: 8:00 AM — 5:00 PM (GMT+1)</p>
-                </address>
-              </div>
+            <div class="mu-info-panel">
+              <span class="mu-panel-badge">4-Year Programme (200/300L)</span>
+              <h4>Direct Entry (DE) Mode</h4>
+              <p>
+                In addition to five (5) Senior School Certificate (SSC) credit passes which must include English Language, Mathematics, Physics and Chemistry, candidates with at least two passes in relevant subjects (Mathematics, Physics and Chemistry) at GCE Advanced Level, IJMB, or JUPEB may be considered for admission. Candidates with a good National Diploma (ND) result in relevant Engineering Technology programmes may be considered for 200 Level admission, while Upper Credit holders and above at HND level are eligible for 300 Level consideration.
+              </p>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-    <!-- END FOOTER TOP -->
-    <!-- START FOOTER BOTTOM -->
-    <div class="mu-footer-bottom">
-      <div class="container">
-        <div class="mu-footer-bottom-area">
-          <p>&copy; All Right Reserved. Group 3 ICT-323 GROUP PROJECT 2024</p>
+
+        <div class="mu-inner-subsection">
+          <h3>Graduation Requirements</h3>
+          <p>
+            The degree title awarded upon successful completion is the <strong>Bachelor of Engineering (B.Eng.) in Computer Engineering</strong>, as approved by the University's Senate.
+          </p>
+          <ul class="mu-styled-list">
+            <li>Candidates must have registered for and passed all compulsory courses specified for the programme.</li>
+            <li>Candidates admitted through the UTME mode shall have registered for at least <strong>150 units</strong> of courses during the 5-year (cumulative residency) degree programme.</li>
+          </ul>
+          <p>
+            Credits are weights attached to a course. One credit is equivalent to one hour per week per semester of 15 weeks of lectures/tutorials, or three hours of laboratory/studio/workshop work per week per semester of 15 weeks.
+          </p>
+          <p>
+            The determination of the class of degree is based on the Cumulative Grade Point Average (CGPA) earned at the end of the programme.
+          </p>
+        </div>
+
+        <div class="mu-inner-actions">
+          <a href="{% static 'downloads/course-content.pdf' %}" download class="mu-read-more-btn-2">Download Course Outline (PDF)</a>
+          <a href="{% url 'contact' %}" class="mu-read-more-btn-2 mu-btn-outline">Contact Admissions Office</a>
         </div>
       </div>
     </div>
-    <!-- END FOOTER BOTTOM-->
-  </footer>
-  <!-- END FOOTER -->
-
-  <!-- jQuery library -->
-  <script src="{% static 'assets/js/jquery.min.js' %}"></script>  
-  <script src="{% static 'assets/js/bootstrap.jss' %}"></script>  
-
-  <!-- Slick slider -->
-  <script type="text/javascript" src="{% static 'assets/js/slick.js' %}"></script>
-
-  <!-- Counter -->
-  <script type="text/javascript" src="{% static 'assets/js/waypoints.js' %}"></script>
-  <script type="text/javascript" src="{% static 'assets/js/jquery.counterup.js' %}"></script>
-
-  <!-- Mixit slider -->
-  <script type="text/javascript" src="{% static 'assets/js/jquery.mixitup.js' %}"></script>
-
-  <!-- Add fancyBox -->        
-  <script type="text/javascript" src="{% static 'assets/js/jquery.fancybox.pack.js' %}"></script>
-
-  <!-- Custom js -->
-  <script src="{% static 'assets/js/custom.js' %}"></script> 
-
-  </body>
-</html>
+  </section>
+  <!-- END ADMISSIONS SECTION -->
+{% endblock %}
