@@ -24,4 +24,56 @@ A website for the Department of Computer Engineering, Bells University of Techno
 - **Frontend:** HTML, CSS, JavaScript, Bootstrap 3.3.6
 - **Backend:** Django 5.1
 
-##
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or higher
+- pip
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd <project-folder>
+
+# Create and activate a virtual environment
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Apply migrations
+python manage.py migrate
+
+# Start the development server
+python manage.py runserver
+```
+
+Then open http://127.0.0.1:8000/ in your browser.
+
+### Contact Form Configuration
+
+To enable the contact form, set your email settings in `settings.py` (or in environment variables):
+
+```python
+EMAIL_HOST = "smtp.example.com"
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = "your-email@example.com"
+EMAIL_HOST_PASSWORD = "your-password"
+```
+
+> Keep credentials out of version control.
+
+## Contributors
+
+| Name | GitHub |
+|------|--------|
+| David Orus Jr | [@davidorusjr](https://github.com/davidorusjr) |
+| Amah Paul | [@ADE3681](https://github.com/ADE3681) |
+| Emmanuel Destiny | [@Destyne321](https://github.com/Destyne321) |
+| Okpamen Jeffrey | [@Jeff-0517](https://github.com/Jeff-0517) |
+| Adeyemi Samuel | [@Bigsam0100](https://github.com/Bigsam0100) |
