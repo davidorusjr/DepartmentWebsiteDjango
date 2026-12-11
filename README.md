@@ -5,6 +5,7 @@ A website for the Department of Computer Engineering, Bells University of Techno
 ## Table of Contents
 
 - [Features](#features)
+- [Demo](#demo)
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [Contributors](#contributors)
@@ -18,6 +19,17 @@ A website for the Department of Computer Engineering, Bells University of Techno
 | **Philosophy & History** | The reasoning behind the department's founding and the story of how it came to exist. |
 | **Admission & Graduation Requirements** | Information to help prospective students prepare for a successful admission, and what is required to graduate. |
 | **Contact** | A contact form that sends messages directly to the department by email, plus an embedded Google Map showing the university's location. |
+
+## Demo
+
+### Home Page
+![Home page demo](screenshots/home.gif)
+
+### About Us
+![About Us page demo](screenshots/about-us.gif)
+
+### Contact Us
+![Contact Us page demo](screenshots/contact-us.gif)
 
 ## Tech Stack
 
